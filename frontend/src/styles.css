@@ -1,0 +1,286 @@
+/*
+ * Tailwind v4 entry. Keep every @import in this top block.
+ * Web fonts load with a <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
+
+/* BloodLink — clean ruby, white and soft rose. Light theme only. */
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sand: var(--sand);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.985 0.012 15);          /* clean blush-white */
+  --foreground: oklch(0.22 0.025 20);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.025 20);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.025 20);
+  --primary: oklch(0.529 0.2 26.1);           /* #C51D24 ruby */
+  --primary-hover: oklch(0.47 0.178 26.1);
+  --primary-soft: oklch(0.915 0.029 28.1);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.24 0.025 20);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.965 0.012 15);
+  --muted-foreground: oklch(0.50 0.018 20);
+  --accent: oklch(0.965 0.012 15);
+  --accent-foreground: oklch(0.22 0.025 20);
+  --destructive: oklch(0.529 0.2 26.1);
+  --destructive-foreground: oklch(0.994 0.007 88.6);
+  --success: oklch(0.569 0.119 154.9);        /* #2E8B57 */
+  --warning: oklch(0.781 0.127 57.9);         /* #F4A261 */
+  --sand: oklch(0.91 0.025 15);
+  --border: oklch(0.91 0.025 15);
+  --input: oklch(0.91 0.025 15);
+  --ring: oklch(0.529 0.2 26.1);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility font-display { font-family: var(--font-display); }
+
+@keyframes bl-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 45%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+@utility animate-ruby-pulse { animation: bl-pulse 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-ruby-pulse { animation: none; }
+}
+
+.leaflet-container { font-family: var(--font-sans); background: var(--color-muted); }
+
+
+/* Full-width, polished app surfaces */
+#root, body { min-width: 320px; width: 100%; }
+body { background: linear-gradient(180deg, #fff7f7 0%, #fff 34rem); }
+.bl-app-shell { width: 100%; max-width: none; margin: 0; padding-inline: clamp(14px, 3.2vw, 48px); }
+.bl-page-title { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; background: #fff0f0; }
+.bl-page-title::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.9) 48%, rgba(255,255,255,.18) 100%); }
+.bl-page-title-image { position: absolute; z-index: -2; inset: 0 0 0 auto; width: min(58%, 620px); height: 100%; object-fit: cover; object-position: center 42%; }
+.bl-card { box-shadow: 0 8px 28px rgba(111, 22, 34, .055); }
+.bl-image-card { overflow: hidden; border: 1px solid rgba(197,29,36,.12); border-radius: 22px; background: white; box-shadow: 0 10px 30px rgba(111,22,34,.07); }
+.bl-image-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .bl-page-title { min-height: 148px; padding: 24px 30px; }
+}
+@media (max-width: 640px) {
+  .bl-app-shell { padding-inline: 14px; }
+  .bl-page-title { border-radius: 18px; }
+  .bl-page-title-image { width: 56%; opacity: .8; }
+}
+
+
+/* Photographic BloodLink visual refresh */
+.bl-hero-photo { isolation: isolate; }
+.bl-hero-photo img { will-change: transform; }
+.bl-image-card { transition: transform .28s ease, box-shadow .28s ease; }
+.bl-image-card:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(111,22,34,.12); }
+.bl-page-title-image { filter: saturate(.88); }
+@media (prefers-reduced-motion: reduce) {
+  .bl-hero-photo img, .bl-image-card { transition: none; }
+}
+
+
+/* Consistent interaction feedback across BloodLink (mouse, keyboard and touch). */
+.bl-topnav-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+  border-radius: 999px; padding: 0 12px; color: #475569; font-size: 13px;
+  font-weight: 650; text-decoration: none; transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.bl-topnav-link:hover, .bl-topnav-link[data-status="active"] { color: #b51d25; background: #fff0f1; }
+.bl-topnav-login {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; border-radius: 999px; padding: 0 16px; background: #c51d24;
+  color: white; font-size: 13px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(197,29,36,.16); transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.bl-topnav-login:hover { background: #a91820; box-shadow: 0 7px 18px rgba(197,29,36,.24); transform: translateY(-1px); }
+.bl-topnav-link:focus-visible, .bl-topnav-login:focus-visible { outline: 3px solid rgba(197,29,36,.28); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  a:not(.bl-topnav-link):not(.bl-topnav-login), button, [role="button"], select, .bl-card, .bl-image-card {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: .2s; transition-timing-function: ease;
+  }
+  button:not(:disabled):hover, [role="button"]:hover { filter: brightness(.97); }
+  .bl-card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(111,22,34,.10); }
+}
+button:active:not(:disabled), .bl-topnav-link:active, .bl-topnav-login:active { transform: scale(.98); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid rgba(197,29,36,.45); outline-offset: 2px; }
+@media (max-width: 420px) { .bl-topnav-link { padding-inline: 8px; font-size: 12px; } .bl-topnav-login { padding-inline: 11px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+
+
+/* BloodLink Admin workspace refresh */
+.bl-admin { background: #f4f6fb; }
+.bl-admin-nav { color: #aeb6ca; text-align: left; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.bl-admin-nav:hover { color: #fff; background: rgba(255,255,255,.09); transform: translateX(2px); }
+.bl-admin-nav.is-active { color: #fff; background: linear-gradient(100deg, rgba(197,29,36,.95), rgba(165,24,47,.78)); box-shadow: 0 8px 18px rgba(0,0,0,.14); }
+.bl-admin-mobile-tab { display:flex; min-height:44px; align-items:center; justify-content:center; gap:8px; border:1px solid #e2e7f0; border-radius:12px; background:#fff; color:#59647a; font-size:13px; font-weight:700; transition:all .2s ease; }
+.bl-admin-mobile-tab:hover { border-color:#f0b8c0; background:#fff7f8; color:#b51d25; }
+.bl-admin-mobile-tab.is-active { border-color:#f0b8c0; background:#fff0f2; color:#b51d25; box-shadow:0 4px 12px rgba(197,29,36,.07); }
+.bl-admin-panel { border:1px solid #e7eaf1; border-radius:20px; background:#fff; box-shadow:0 8px 28px rgba(27,39,72,.045); }
+.bl-admin-metric { transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.bl-admin-metric:hover { transform:translateY(-3px); border-color:#f1cbd0; box-shadow:0 16px 30px rgba(27,39,72,.09); }
+.bl-admin-chart-bar { background:linear-gradient(180deg,#e75a69 0%,#bd1f36 100%); box-shadow:0 4px 10px rgba(197,29,36,.12); transition:filter .2s ease, transform .2s ease; }
+.bl-admin-chart-bar:hover { filter:saturate(1.2); transform:scaleX(1.12); }
+.bl-admin-table-wrap table thead { background:#f8f9fc; }
+.bl-admin-table-wrap table th { padding-top:14px; padding-bottom:14px; color:#8490a5; font-size:10px; letter-spacing:.12em; }
+.bl-admin-table-wrap table td { padding-top:15px; padding-bottom:15px; }
+.bl-admin-table-wrap table tbody tr { transition:background .18s ease; }
+.bl-admin-table-wrap table tbody tr:hover { background:#fbf8f9; }
+.bl-admin-table-wrap select { min-height:34px; border:1px solid #e4e7ee; border-radius:9px; background:#fff; padding:0 9px; color:#475569; font-size:11px; font-weight:700; transition:border-color .2s ease, box-shadow .2s ease; }
+.bl-admin-table-wrap select:hover { border-color:#e6aab3; }
+.bl-admin-table-wrap select:focus { outline:2px solid rgba(197,29,36,.2); outline-offset:1px; }
+@media (max-width: 640px) {
+  .bl-admin main { padding-bottom:28px; }
+  .bl-admin-panel { border-radius:16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-admin-nav, .bl-admin-mobile-tab, .bl-admin-metric, .bl-admin-chart-bar { transition:none !important; }
+}
+
+/* Gentle, consistent interactions for every admin and admin-login button */
+.bl-admin button:not(:disabled),
+.bl-admin-login button:not(:disabled) {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease, filter .18s ease;
+  transform: translateY(0);
+}
+.bl-admin button:not(:disabled):hover,
+.bl-admin-login button:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(.985);
+  box-shadow: 0 5px 14px rgba(35, 24, 45, .09);
+}
+.bl-admin button:not(:disabled):active,
+.bl-admin-login button:not(:disabled):active {
+  transform: translateY(0) scale(.99);
+  box-shadow: none;
+}
+.bl-admin button:focus-visible,
+.bl-admin-login button:focus-visible {
+  outline: 3px solid rgba(197, 29, 36, .22);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-admin button, .bl-admin-login button { transition: none !important; }
+}
+
+
+/* Subtle, consistent hover feedback for buttons throughout BloodLink */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled) {
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+  button:not(:disabled):hover {
+    transform: translateY(-1px);
+    filter: brightness(.985);
+    box-shadow: 0 4px 12px rgba(35, 24, 45, .08);
+  }
+  button:not(:disabled):active { transform: translateY(0) scale(.99); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled) { transition: none !important; }
+}
+
+
+/* Admin welcome image and bottom navigation hover feedback */
+.bl-admin-welcome-image { opacity: 1; mask-image: none; }
+.bl-admin-welcome-overlay { background: linear-gradient(90deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.04) 42%, rgba(255,255,255,0) 66%); }
+.bl-bottom-tab { position: relative; border-radius: 12px; margin: 2px 4px 4px; transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.bl-bottom-tab svg { transition: transform .2s ease; }
+.bl-bottom-tab:hover, .bl-bottom-tab[data-status="active"] { color: #b51d25; background: #fff0f1; }
+.bl-bottom-tab:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(181,29,37,.09); }
+.bl-bottom-tab:hover svg { transform: scale(1.08); }
+.bl-bottom-tab:focus-visible { outline: 3px solid rgba(197,29,36,.28); outline-offset: 1px; }
+@media (max-width: 640px) { .bl-admin-welcome-image { opacity: .38; } .bl-admin-welcome-overlay { background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 58%, rgba(255,255,255,.15) 100%); } }
+@media (prefers-reduced-motion: reduce) { .bl-bottom-tab, .bl-bottom-tab svg { transition: none !important; } }
+
+
+/* Admin dashboard: red glow feedback for every interactive card and control. */
+.bl-admin .bl-admin-quick-action {
+  position: relative;
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bl-admin .bl-admin-quick-action:hover,
+  .bl-admin .bl-admin-metric:hover,
+  .bl-admin .bl-admin-panel:hover {
+    border-color: rgba(197,29,36,.42);
+    box-shadow: 0 0 0 1px rgba(197,29,36,.08), 0 10px 28px rgba(197,29,36,.16), 0 0 22px rgba(197,29,36,.10);
+  }
+  .bl-admin .bl-admin-quick-action:hover { transform: translateY(-4px); background: #fffdfd; }
+  .bl-admin button:not(:disabled):hover {
+    border-color: rgba(197,29,36,.35);
+    box-shadow: 0 0 0 2px rgba(197,29,36,.08), 0 7px 20px rgba(197,29,36,.20);
+  }
+  .bl-admin a:not(.bl-admin-nav):not(.bl-bottom-tab):hover {
+    text-decoration-color: rgba(197,29,36,.45);
+  }
+}
+.bl-admin .bl-admin-quick-action:focus-visible {
+  outline: 3px solid rgba(197,29,36,.28);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-admin .bl-admin-quick-action { transition: none !important; }
+}
+
+
+/* Keep the admin workspace inside the browser viewport. */
+html, body, #root { max-width: 100%; }
+.bl-admin { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+.bl-admin main, .bl-admin section, .bl-admin header { min-width: 0; }
+.bl-admin-welcome { isolation: isolate; }
+@media (max-width: 1023px) { .bl-admin aside { display: none; } }
+/* Responsive top navigation: compact menu on phones prevents hidden/overlapping links. */
+.bl-mobile-menu-button { display:grid; width:42px; height:42px; place-items:center; border:1px solid #f1cbd0; border-radius:12px; color:#b51d25; background:#fff; }
+.bl-mobile-nav { position:absolute; z-index:60; top:calc(100% - 1px); left:14px; right:14px; display:grid; gap:4px; padding:10px; border:1px solid #f1d5d8; border-radius:16px; background:#fff; box-shadow:0 16px 38px rgba(91,20,30,.16); }
+.bl-mobile-nav a { display:flex; min-height:44px; align-items:center; border-radius:10px; padding:0 13px; color:#344054; font-size:14px; font-weight:650; text-decoration:none; }
+.bl-mobile-nav a:hover { color:#b51d25; background:#fff0f1; }
+@media (max-width: 767px) { .bl-topnav { position:sticky; } }

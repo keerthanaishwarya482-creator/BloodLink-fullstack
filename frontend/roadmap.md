@@ -1,0 +1,6 @@
+- [x] Make user availability accessible from Profile and clarify saved versus edited dates.
+- [x] Preserve frontend-only date, time and pause settings without demo data.
+- [x] Verify availability saving and reopening on desktop and mobile.
+- [x] Add validated eligibility questions, guideline cards, and non-approval results.
+- [x] Require a completed check before donor profile setup and add profile access.
+- [x] Test eligibility rules and verify the mobile flow without storing medical answers.

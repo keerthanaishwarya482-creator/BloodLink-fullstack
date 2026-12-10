@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<defs>
+ <linearGradient id="bg" x1="80" y1="60" x2="1120" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#8F1026"/><stop offset=".55" stop-color="#B71937"/><stop offset="1" stop-color="#6F1026"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#FDE8EC" stop-opacity=".84"/></linearGradient>
+ <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDECEF"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <filter id="shadow" x="250" y="80" width="780" height="700" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<circle cx="1030" cy="130" r="210" fill="#fff" fill-opacity=".055"/><circle cx="110" cy="660" r="270" fill="#fff" fill-opacity=".045"/>
+<path d="M0 575C180 490 310 550 470 610C650 678 860 674 1200 510V760H0V575Z" fill="#4E0C20" fill-opacity=".22"/>
+<ellipse cx="650" cy="650" rx="330" ry="55" fill="#3D0918" fill-opacity=".26" filter="url(#shadow)"/>
+<!-- clinician -->
+<path d="M330 760C350 600 390 510 485 470C550 442 620 450 670 500C720 550 735 650 745 760H330Z" fill="url(#glass)"/>
+<path d="M470 478L540 560L610 478L655 760H420L470 478Z" fill="#E7EEF5"/>
+<path d="M510 470L540 560L570 470" stroke="#C51D3A" stroke-width="10" stroke-linecap="round"/>
+<circle cx="540" cy="315" r="112" fill="#D99A7B"/>
+<path d="M430 315C425 205 487 165 556 176C642 188 668 256 645 332C627 278 596 253 553 250C512 248 476 275 430 315Z" fill="#263248"/>
+<path d="M485 333C510 350 557 354 589 330" stroke="#8B4D42" stroke-width="8" stroke-linecap="round"/>
+<circle cx="500" cy="305" r="7" fill="#263248"/><circle cx="583" cy="305" r="7" fill="#263248"/>
+<!-- arm and donor hand -->
+<path d="M650 525C730 485 805 500 850 560L935 670C955 697 936 732 906 734C889 735 874 724 862 709L770 622C745 600 714 600 680 615L650 525Z" fill="#D99A7B"/>
+<path d="M355 565C390 520 450 500 505 515L610 552C638 562 650 594 631 615C615 633 590 634 570 625L490 597C463 588 437 601 415 628L355 565Z" fill="#D99A7B"/>
+<!-- blood donation bag -->
+<path d="M805 245H930L916 455C913 492 887 518 851 518C815 518 789 492 786 455L805 245Z" fill="url(#bag)" stroke="#F7C8D1" stroke-width="8"/>
+<path d="M798 360H922L916 455C913 492 887 518 851 518C815 518 789 492 786 455L798 360Z" fill="#D51F42"/>
+<path d="M850 518V575" stroke="#FCE8EC" stroke-width="9" stroke-linecap="round"/><path d="M850 575C850 602 878 605 878 630" stroke="#FCE8EC" stroke-width="8" stroke-linecap="round"/>
+<path d="M842 245V215H893V245" stroke="#F7C8D1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M854 396H879M866.5 383.5V408.5" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<!-- subtle medical plus accents -->
+<g fill="#fff" fill-opacity=".75"><path d="M1010 360H1030V380H1050V400H1030V420H1010V400H990V380H1010V360Z"/><path d="M230 280H244V294H258V308H244V322H230V308H216V294H230V280Z"/></g>
+<g fill="#fff" fill-opacity=".22"><circle cx="950" cy="570" r="7"/><circle cx="275" cy="430" r="5"/><circle cx="1035" cy="235" r="5"/><circle cx="710" cy="170" r="6"/></g>
+</svg>

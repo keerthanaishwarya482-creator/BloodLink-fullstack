@@ -1,0 +1,137 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { BLOOD_GROUPS } from "@/lib/blood";
+import { Button, EmptyState, PageTitle, Spinner } from "@/components/bl/ui";
+import { useStored } from "@/components/bl/hooks";
+import { communityService, type Community } from "@/services/communityService";
+import { authService, DEFAULT_PROFILE } from "@/services/authService";
+import { isApiConnected } from "@/services/config";
+
+export const Route = createFileRoute("/communities")({
+  head: () => ({
+    meta: [
+      { title: "Communities – BloodLink" },
+      { name: "description", content: "Join local donor groups and see blood group coverage in your area." },
+      { property: "og:title", content: "Communities – BloodLink" },
+      { property: "og:description", content: "Local donor groups and blood group coverage." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Communities,
+});
+
+const readProfile = () => authService.getProfile();
+
+function Communities() {
+  const [profile] = useStored(readProfile, DEFAULT_PROFILE);
+  const [list, setList] = useState<Community[]>([]);
+  const [loading, setLoading] = useState(isApiConnected());
+  const [error, setError] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [name, setName] = useState("");
+  const [area, setArea] = useState("");
+
+  const load = () => {
+    if (!isApiConnected()) return;
+    setLoading(true);
+    communityService
+      .list()
+      .then(setList)
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : "Couldn't load communities."))
+      .finally(() => setLoading(false));
+  };
+  useEffect(() => {
+    load();
+  }, []);
+
+  async function toggle(c: Community) {
+    try {
+      await (c.joined ? communityService.leave(c.id) : communityService.join(c.id));
+      load();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Something went wrong.");
+    }
+  }
+
+  async function create() {
+    if (name.trim().length < 3 || area.trim().length < 2) {
+      toast.error("Add a group name and area.");
+      return;
+    }
+    try {
+      await communityService.create({ name: name.trim().slice(0, 80), area: area.trim().slice(0, 80) });
+      setCreating(false);
+      setName("");
+      setArea("");
+      toast.success("Community created");
+      load();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Couldn't create the community.");
+    }
+  }
+
+  return (
+    <>
+      <PageTitle title="Communities" sub="Donor groups near you" />
+      {profile.role === "Organizer" && (
+        <div className="mb-4">
+          {creating ? (
+            <section className="space-y-2.5 rounded-[20px] border border-border bg-card p-4">
+              <input aria-label="Group name" placeholder="Group name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="h-[52px] w-full rounded-full border border-border bg-muted px-5 text-[15px] focus:border-primary focus:outline-hidden" />
+              <input aria-label="Area" placeholder="Area or city" value={area} onChange={(e) => setArea(e.target.value)} maxLength={80} className="h-[52px] w-full rounded-full border border-border bg-muted px-5 text-[15px] focus:border-primary focus:outline-hidden" />
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="secondary" onClick={() => setCreating(false)}>Cancel</Button>
+                <Button onClick={() => void create()}>Create group</Button>
+              </div>
+            </section>
+          ) : (
+            <Button variant="ghost-ruby" onClick={() => setCreating(true)}>Create a community</Button>
+          )}
+        </div>
+      )}
+      {loading ? (
+        <div className="grid h-[160px] place-items-center"><Spinner /></div>
+      ) : error ? (
+        <EmptyState>{error}</EmptyState>
+      ) : list.length === 0 ? (
+        <EmptyState>
+          No communities yet. Donor groups from blood banks, colleges and neighbourhoods will appear here once they join BloodLink.
+        </EmptyState>
+      ) : (
+        <div className="grid gap-3 md:grid-cols-2">
+          {list.map((c) => {
+            const total = Object.values(c.distribution).reduce<number>((a, b) => a + (b ?? 0), 0) || 1;
+            return (
+              <section key={c.id} className="rounded-[20px] border border-border bg-card p-4">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                  <div className="min-w-0">
+                    <h2 className="truncate font-display text-[18px] font-bold">{c.name}</h2>
+                    <p className="text-[13px] text-muted-foreground">{c.area} · {c.memberCount} members</p>
+                  </div>
+                  <button type="button" onClick={() => void toggle(c)} className={c.joined ? "h-9 rounded-full border border-border px-4 text-[13px] font-semibold" : "h-9 rounded-full bg-primary px-4 text-[13px] font-semibold text-primary-foreground"}>
+                    {c.joined ? "Leave" : "Join"}
+                  </button>
+                </div>
+                <div className="mt-4 grid grid-cols-8 items-end gap-1.5" aria-label="Blood group distribution">
+                  {BLOOD_GROUPS.map((g) => {
+                    const n = c.distribution[g] ?? 0;
+                    return (
+                      <div key={g} className="flex flex-col items-center gap-1">
+                        <div className="flex h-14 w-full items-end rounded-md bg-muted">
+                          <div className="w-full rounded-md bg-primary" style={{ height: `${Math.max(4, (n / total) * 100)}%` }} title={`${g}: ${n}`} />
+                        </div>
+                        <span className="text-[10px] font-medium text-muted-foreground">{g}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
+}
