@@ -1,8 +1,4 @@
 
-/**
- * BloodLink API route mounting.
- */
-
 const express = require('express');
 const router = express.Router();
 
@@ -20,6 +16,7 @@ router.use('/appointments', require('./appointments'));
 router.use('/notifications', require('./notifications'));
 router.use('/certificates', require('./certificates'));
 router.use('/admin', require('./admin'));
+router.use('/communities', require('./communities'));
 
 router.use('/', require('./future').router);
 
