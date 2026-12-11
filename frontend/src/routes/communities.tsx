@@ -75,7 +75,7 @@ function Communities() {
   return (
     <>
       <PageTitle title="Communities" sub="Donor groups near you" />
-      {profile.role === "Organizer" && (
+      {profile.signedIn && profile.role === "Admin" && (
         <div className="mb-4">
           {creating ? (
             <section className="space-y-2.5 rounded-[20px] border border-border bg-card p-4">
