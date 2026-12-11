@@ -50,7 +50,7 @@ router.get('/', requireAuth, async (req, res, next) => {
 });
 
 // Create a community. Only ORGANIZER accounts can create one.
-router.post('/', requireAuth, requireRole('ORGANIZER'), async (req, res, next) => {
+router.post('/', requireAuth, requireRole('ADMIN'), async (req, res, next) => {
   try {
     const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
     const area = typeof req.body.area === 'string' ? req.body.area.trim() : '';
