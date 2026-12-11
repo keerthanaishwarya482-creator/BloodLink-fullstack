@@ -33,11 +33,17 @@ app.use((req, res, next) => {
   next();
 });
 
+
 // 3. CORS
+const allowedOrigins = [
+  ALLOWED_ORIGIN,
+  'http://localhost:8081',
+];
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || origin === ALLOWED_ORIGIN) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
@@ -49,6 +55,7 @@ app.use(
     maxAge: 600,
   })
 );
+
 
 // 4. Request body parsing
 app.use(express.json({ limit: '64kb' }));
